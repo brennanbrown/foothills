@@ -1,24 +1,24 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foothills Theme Preview</title>
 
-  
   <link rel="alternate" type="application/rss+xml" href="/rss">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
   <meta name="description" content="A warm, accessible Tumblr theme for poets and community builders—handmade typography, generous spacing, and reblog trails that highlight conversation.">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="../assets/foothills.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVottePpZmZZzw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     :root {
       --bg: #FFFEF7;
@@ -29,23 +29,18 @@
       --font-headers: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --border: rgba(0, 0, 0, 0.1);
     }
   </style>
   <meta name="theme-color" content="#D2691E">
   <meta property="og:title" content="Foothills Theme Preview">
   <meta property="og:description" content="A warm, accessible Tumblr theme for poets and community builders">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://foothills-theme.netlify.app">
-  <meta property="og:image" content="https://foothills-theme.netlify.app/preview-image.jpg">
+  <meta property="og:url" content="https://foothills-tumblr.netlify.app/preview/">
+  <meta property="og:image" content="https://foothills-tumblr.netlify.app/docs/screenshot.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://foothills-tumblr.netlify.app/docs/screenshot.png">
   <meta name="twitter:title" content="Foothills Theme Preview">
   <meta name="twitter:description" content="A warm, accessible Tumblr theme for poets and community builders">
-  <meta name="twitter:image" content="https://foothills-theme.netlify.app/preview-image.jpg">
-  <meta name="accent-color" content="#D2691E">
-  <meta name="link-color" content="#B8860B">
-  <meta name="bg-color" content="#FFFEF7">
-  <meta name="text-color" content="#2F2F2F">
 </head>
 <body class="foothills" data-palette="Prairie">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,28 +55,22 @@
         <a href="#"><i class="fa-regular fa-paper-plane"></i>Submit</a>
         <a href="#"><i class="fa-solid fa-shuffle"></i>Random</a>
         <a href="#"><i class="fa-solid fa-box-archive"></i>Archive</a>
-        <button class="palette-toggle" type="button" aria-label="Change color palette"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
-        <button class="search-toggle palette-toggle" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+        <button class="palette-toggle" type="button" aria-label="Change palette" title="Change palette"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
+        <button class="search-toggle" type="button" aria-label="Search" title="Search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       </nav>
-      <div class="header-actions">
-        <button class="menu-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-drawer-toggle>
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
-          <span class="menu-text">Menu</span>
-        </button>
+    </div>
+
+    <!-- Search Overlay (preview) -->
+    <div id="search-overlay" class="search-overlay" aria-hidden="true" hidden>
+      <div class="search-overlay-inner" role="dialog" aria-modal="true" aria-label="Search">
+        <form class="search-form" action="/search" method="get">
+          <input class="search-input" type="text" name="q" value="" placeholder="Search" aria-label="Search">
+          <button class="search-button" type="submit">Search</button>
+        </form>
+        <button class="search-close" aria-label="Close">✕</button>
       </div>
     </div>
   </header>
-
-  <!-- Search Overlay (preview) -->
-  <div id="search-overlay" class="search-overlay" aria-hidden="true" hidden>
-    <div class="search-overlay-inner" role="dialog" aria-modal="true" aria-label="Search">
-      <form class="search-form" action="/search" method="get">
-        <input class="search-input" type="text" name="q" value="" placeholder="Search" aria-label="Search">
-        <button class="search-button" type="submit">Search</button>
-      </form>
-      <button class="search-close" aria-label="Close">✕</button>
-    </div>
-  </div>
 
   <section class="hero-section" role="region" aria-label="Introduction">
     <div class="container hero-content">
@@ -98,7 +87,11 @@
 
   <div class="container content-wrapper">
     <main id="main" class="posts-container" tabindex="-1">
-      <article class="post text" data-post-id="1">
+      <article class="post text pinned-post" data-post-id="1">
+        <div class="pinned-badge">
+          <i class="fa-solid fa-map-pin" aria-hidden="true"></i>
+          <span>Pinned post</span>
+        </div>
         <div class="post-content text-post">
           <h2 class="post-title"><a href="#">Autumn over Nose Hill</a></h2>
           <div class="post-body poetry-formatting">
@@ -107,7 +100,7 @@
         </div>
         <footer class="post-footer">
           <div class="post-meta">
-            <time class="post-date"><a href="#">Sunday, September 14th, 2025 at 12:59PM</a></time>
+            <time datetime="2025-09-14T12:59:00" class="post-date"><a href="#">Sunday, September 14th, 2025 at 12:59PM</a></time>
             <div class="post-tags" aria-label="Tags">
               <a href="#" class="tag">#poetry</a>
               <a href="#" class="tag">#calgary</a>
@@ -115,8 +108,8 @@
             <span class="note-count">24 notes</span>
           </div>
           <div class="post-actions">
-            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet"></i></a>
-            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart"></i></span>
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
           </div>
         </footer>
         <section class="post-notes" aria-label="Notes">
@@ -129,42 +122,61 @@
 
       <article class="post photo" data-post-id="2">
         <div class="post-content photo-post">
-          <img src="https://images.unsplash.com/photo-1520697222869-9a6736fb3f5b?q=80&w=1200&auto=format&fit=crop" alt="Prairie sky">
+          <img src="https://images.unsplash.com/photo-1520697222869-9a6736fb3f5b?q=80&w=1200&auto=format&fit=crop" alt="Prairie sky" width="1200" height="800">
+          <div class="caption">Chinook light over the ridge, late September.</div>
         </div>
         <footer class="post-footer">
           <div class="post-meta">
-            <time class="post-date"><a href="#">Saturday, September 13th, 2025 at 08:30AM</a></time>
+            <time datetime="2025-09-13T08:30:00" class="post-date"><a href="#">Saturday, September 13th, 2025 at 08:30AM</a></time>
             <div class="post-tags" aria-label="Tags">
               <a href="#" class="tag">#photography</a>
             </div>
           </div>
           <div class="post-actions">
-            <button aria-label="Reblog">↻</button>
-            <button aria-label="Like">❤</button>
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
           </div>
         </footer>
       </article>
 
-      <article class="post text" data-post-id="3">
+      <article class="post text reblog" data-post-id="3">
         <div class="post-content text-post">
-          <div class="post-body">
-            <p>Long-form reflection draft with standard paragraph styling. This lets us confirm body copy rhythm, link styles like <a href="#">inline links</a>, and lists:</p>
-            <ul>
-              <li>Generous line-height</li>
-              <li>Comfortable measure</li>
-              <li>Legible contrast</li>
-            </ul>
+          <div class="reblog-trail">
+            <div class="reblog-item">
+              <div class="reblog-header">
+                <a href="#" class="reblog-username">writeclub-yyc</a>
+              </div>
+              <div class="reblog-content">
+                <p>Long-form reflection draft with standard paragraph styling. This lets us confirm body copy rhythm, link styles like <a href="#">inline links</a>, and lists:</p>
+                <ul>
+                  <li>Generous line-height</li>
+                  <li>Comfortable measure</li>
+                  <li>Legible contrast</li>
+                </ul>
+              </div>
+            </div>
+            <div class="reblog-item">
+              <div class="reblog-header">
+                <span class="reblog-username deactivated">ghost-blog</span>
+              </div>
+              <div class="reblog-content">
+                <p>Adding to this: the deactivated state renders dimmed, without a link.</p>
+              </div>
+            </div>
           </div>
         </div>
         <footer class="post-footer">
           <div class="post-meta">
-            <time class="post-date"><a href="#">Friday, September 12th, 2025 at 05:02PM</a></time>
+            <time datetime="2025-09-12T17:02:00" class="post-date"><a href="#">Friday, September 12th, 2025 at 05:02PM</a></time>
             <div class="post-tags" aria-label="Tags">
               <a href="#" class="tag">#writing</a>
               <a href="#" class="tag">#process</a>
             </div>
           </div>
-          <div class="post-actions"><a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet"></i></a><span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart"></i></span></div>
+          <div class="post-actions">
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+          </div>
         </footer>
       </article>
 
@@ -174,8 +186,11 @@
           <div class="source">— Someone's auntie</div>
         </div>
         <footer class="post-footer">
-          <div class="post-meta"><time class="post-date"><a href="#">Thursday, September 11th, 2025 at 09:12AM</a></time></div>
-          <div class="post-actions"><button aria-label="Reblog">↻</button><button aria-label="Like">❤</button></div>
+          <div class="post-meta"><time datetime="2025-09-11T09:12:00" class="post-date"><a href="#">Thursday, September 11th, 2025 at 09:12AM</a></time></div>
+          <div class="post-actions">
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+          </div>
         </footer>
       </article>
 
@@ -185,8 +200,11 @@
           <div class="description">Indie press looking for short poetry and micro-essays.</div>
         </div>
         <footer class="post-footer">
-          <div class="post-meta"><time class="post-date"><a href="#">Wednesday, September 3rd, 2025 at 11:00AM</a></time></div>
-          <div class="post-actions"><button aria-label="Reblog">↻</button><button aria-label="Like">❤</button></div>
+          <div class="post-meta"><time datetime="2025-09-03T11:00:00" class="post-date"><a href="#">Wednesday, September 3rd, 2025 at 11:00AM</a></time></div>
+          <div class="post-actions">
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+          </div>
         </footer>
       </article>
 
@@ -199,8 +217,11 @@
           </ul>
         </div>
         <footer class="post-footer">
-          <div class="post-meta"><time class="post-date"><a href="#">Monday, August 4th, 2025 at 07:45PM</a></time></div>
-          <div class="post-actions"><button aria-label="Reblog">↻</button><button aria-label="Like">❤</button></div>
+          <div class="post-meta"><time datetime="2025-08-04T19:45:00" class="post-date"><a href="#">Monday, August 4th, 2025 at 07:45PM</a></time></div>
+          <div class="post-actions">
+            <a class="btn-action" href="#" aria-label="Reblog"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
+            <span class="like-wrapper" aria-label="Like"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+          </div>
         </footer>
       </article>
 
@@ -208,19 +229,19 @@
       <section class="related-posts" aria-label="Related posts">
         <h3 class="related-title">Related posts</h3>
         <div class="related-grid">
-          <article class="related-card"><a href="#">“prairie wind”</a></article>
-          <article class="related-card"><a href="#">Autumn walk</a></article>
-          <article class="related-card"><a href="#">River stones</a></article>
-          <article class="related-card"><a href="#">Night choir</a></article>
+          <article class="related-card"><a href="#"><span class="related-name">“prairie wind”</span><small class="related-snippet">the wind moves through us like a patient teacher and all the hills bow</small></a></article>
+          <article class="related-card"><a href="#"><span class="related-name">Autumn walk</span><small class="related-snippet">Notes from the coulee path, with magpies.</small></a></article>
+          <article class="related-card"><a href="#"><span class="related-name">River stones</span><small class="related-snippet">Photo</small></a></article>
+          <article class="related-card"><a href="#"><span class="related-name">Night choir</span><small class="related-snippet">coyotes stitching the dark together</small></a></article>
         </div>
       </section>
 
-      <nav class="pagination" role="navigation" aria-label="Pagination">
-        <a href="#" class="prev-page">← Newer posts</a>
+      <nav class="pagination" role="navigation" aria-label="Pages">
+        <a href="#" class="prev-page" rel="prev">← Newer posts</a>
         <span class="current-page">1</span>
         <a href="#" class="jump-page">2</a>
         <a href="#" class="jump-page">3</a>
-        <a href="#" class="next-page">Older posts →</a>
+        <a href="#" class="next-page" rel="next">Older posts →</a>
       </nav>
     </main>
 
@@ -228,9 +249,9 @@
       <section class="about-widget card">
         <h3>About Kenny</h3>
         <div class="about-photo">
-          <img src="https://images.unsplash.com/photo-1520697222869-9a6736fb3f5b?w=256&h=256&fit=crop" 
-               alt="Kenny avatar" 
-               width="128" 
+          <img src="https://images.unsplash.com/photo-1520697222869-9a6736fb3f5b?w=256&h=256&fit=crop"
+               alt="Kenny avatar"
+               width="128"
                height="128"
                loading="lazy"
                onerror="this.src='https://placehold.co/128x128?text=Kenny';">
@@ -244,11 +265,12 @@
         <nav class="social-links" aria-label="Social links">
           <a href="mailto:mail@example.com"><i class="fa-regular fa-envelope"></i>Email</a>
           <a href="https://instagram.com/example"><i class="fa-brands fa-instagram"></i>Instagram</a>
-          <a href="https://bsky.app/profile/example.bsky.social"><i class="fa-solid fa-cloud"></i>Bluesky</a>
+          <a href="https://bsky.app/profile/example.bsky.social"><i class="fa-brands fa-bluesky"></i>Bluesky</a>
           <a href="https://www.goodreads.com/user/show/example"><i class="fa-solid fa-book-open"></i>Goodreads</a>
           <a href="#"><i class="fa-solid fa-square-rss"></i>RSS</a>
           <a href="https://twitter.com/example"><i class="fa-brands fa-x-twitter"></i>Twitter</a>
           <a href="https://archiveofourown.org/users/example"><i class="fa-solid fa-feather-pointed"></i>AO3</a>
+          <a href="https://social.lol/@example" rel="me"><i class="fa-brands fa-mastodon"></i>Mastodon</a>
         </nav>
       </section>
 
@@ -269,8 +291,8 @@
       </section>
 
       <section class="featured-tags-widget card">
-        <h3>Featured tags</h3>
-        <div class="featured-tags" role="navigation" aria-label="Featured tags">
+        <h3>Tags</h3>
+        <div class="featured-tags">
           <a class="tag-chip" href="#">#poetry</a>
           <a class="tag-chip" href="#">#writeclub</a>
           <a class="tag-chip" href="#">#calgary</a>
@@ -302,7 +324,7 @@
         <a href="/random"><i class="fa-solid fa-shuffle"></i>Random</a>
       </nav>
       <div class="footer-copy">
-        <p> 2025 Foothills Preview. Built with <a href="https://github.com/brennanbrown/foothills">Foothills <i class="fa-solid fa-mountain" aria-hidden="true"></i></a> — a Tumblr theme crafted for poets and community — by <a href="https://brennanbrown.ca">Brennan Kenneth Brown</a>.</p>
+        <p>© 2025 Foothills Preview. Built with <a href="https://github.com/brennanbrown/foothills">Foothills <i class="fa-solid fa-mountain" aria-hidden="true"></i></a> — a Tumblr theme crafted for poets and community — by <a href="https://brennanbrown.ca">Brennan Kenneth Brown</a>.</p>
       </div>
       <div class="footer-seo">
         <p>Foothills is a warm, accessible Tumblr theme for poets and community builders—handmade typography, generous spacing, and reblog trails that highlight conversation.</p>
@@ -310,166 +332,44 @@
     </div>
   </footer>
 
-  <!-- Mobile Drawer Menu -->
-  <div id="drawer" class="drawer" aria-hidden="true" hidden>
-    <div class="drawer-inner" role="dialog" aria-modal="true" aria-label="Menu">
-      <button class="drawer-close" type="button" aria-label="Close" data-drawer-close>✕</button>
-      <nav class="drawer-nav" aria-label="Primary">
-        <a href="/about"><i class="fa-solid fa-user"></i> About</a>
-        <a href="/books"><i class="fa-solid fa-book"></i> Books</a>
-        <a href="/contact"><i class="fa-solid fa-envelope"></i> Contact</a>
-        <a href="/submit"><i class="fa-regular fa-paper-plane"></i> Submit</a>
-        <a href="/random"><i class="fa-solid fa-shuffle"></i> Random</a>
-        <a href="/archive"><i class="fa-solid fa-box-archive"></i> Archive</a>
-        <button class="palette-toggle drawer-action" type="button" aria-label="Change palette" title="Change palette"><i class="fa-solid fa-palette" aria-hidden="true"></i> Change palette</button>
-      </nav>
-    </div>
-  </div>
-
   <script>
-    // Mobile menu functionality
+    // Palette toggle: cycles between predefined palettes and stores preference (mirrors theme)
     (function() {
-      const drawer = document.getElementById('drawer');
-      const drawerInner = drawer ? drawer.querySelector('.drawer-inner') : null;
-      const menuToggle = document.querySelector('[data-drawer-toggle]');
-      const closeBtn = drawer ? drawer.querySelector('[data-drawer-close]') : null;
-      const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-      let lastFocused = null;
-      const transitionDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
-
-      if (!drawer || !drawerInner || !menuToggle || !closeBtn) {
-        return;
+      var palettes = ["Prairie", "River", "Night", "Burnt"];
+      var root = document.body;
+      var btns = document.querySelectorAll('.palette-toggle');
+      function setPalette(p) {
+        root.setAttribute('data-palette', p);
+        try { localStorage.setItem('foothills_palette', p); } catch (e) {}
       }
-
-      function getFocusable() {
-        return Array.from(drawer.querySelectorAll(focusableSelector)).filter(function(el) {
-          return el.offsetParent !== null;
-        });
+      function nextPalette() {
+        var current = root.getAttribute('data-palette') || palettes[0];
+        var idx = palettes.indexOf(current);
+        var next = palettes[(idx + 1) % palettes.length];
+        setPalette(next);
       }
-
-      function trapFocus(event) {
-        if (event.key !== 'Tab') {
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            closeDrawer();
-          }
-          return;
-        }
-
-        const focusable = getFocusable();
-        if (!focusable.length) {
-          event.preventDefault();
-          return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-
-      function openDrawer() {
-        if (drawer.getAttribute('aria-hidden') === 'false') {
-          return;
-        }
-
-        lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        drawer.hidden = false;
-
-        requestAnimationFrame(function() {
-          drawer.setAttribute('aria-hidden', 'false');
-          document.body.classList.add('drawer-open');
-          menuToggle.setAttribute('aria-expanded', 'true');
-          const focusable = getFocusable();
-          (focusable[0] || closeBtn).focus();
-        });
-
-        document.addEventListener('keydown', trapFocus, true);
-      }
-
-      function closeDrawer() {
-        if (drawer.getAttribute('aria-hidden') === 'true') {
-          return;
-        }
-
-        drawer.setAttribute('aria-hidden', 'true');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('drawer-open');
-        document.removeEventListener('keydown', trapFocus, true);
-
-        setTimeout(function() {
-          if (drawer.getAttribute('aria-hidden') === 'true') {
-            drawer.hidden = true;
-            (lastFocused || menuToggle).focus({ preventScroll: true });
-          }
-        }, transitionDelay);
-      }
-
-      menuToggle.addEventListener('click', function(event) {
-        event.preventDefault();
-        if (drawer.getAttribute('aria-hidden') === 'true') {
-          openDrawer();
-        } else {
-          closeDrawer();
-        }
-      });
-
-      closeBtn.addEventListener('click', function(event) {
-        event.preventDefault();
-        closeDrawer();
-      });
-
-      drawer.addEventListener('click', function(event) {
-        if (event.target === drawer) {
-          closeDrawer();
-        }
-      });
-
-      drawerInner.addEventListener('transitionend', function() {
-        if (drawer.getAttribute('aria-hidden') === 'true') {
-          drawer.hidden = true;
-        }
-      });
+      window.foothillsNextPalette = nextPalette;
+      try {
+        var saved = localStorage.getItem('foothills_palette');
+        if (saved && palettes.indexOf(saved) !== -1) setPalette(saved);
+      } catch (e) {}
+      btns.forEach(function(b){ b.addEventListener('click', nextPalette); });
     })();
-    // Initialize color palette buttons if they exist
-    const paletteButtons = document.querySelectorAll('.palette-toggle');
-    paletteButtons.forEach(btn => {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        const body = document.body;
-        const currentPalette = body.dataset.palette || 'default';
-        const palettes = ['default', 'forest', 'ocean', 'sunset', 'midnight'];
-        const currentIndex = palettes.indexOf(currentPalette);
-        const nextIndex = (currentIndex + 1) % palettes.length;
-        body.dataset.palette = palettes[nextIndex];
-      });
-    });
 
-    // Search overlay toggle (preview)
+    // Search overlay toggle (mirrors theme)
     (function() {
-      // put search icon next to palette button in nav for preview
-      var nav = document.querySelector('.main-nav');
-      if (nav && !nav.querySelector('.search-toggle')) {
-        var btn = document.createElement('button');
-        btn.className = 'search-toggle palette-toggle';
-        btn.setAttribute('aria-label','Search');
-        btn.title = 'Search';
-        btn.innerHTML = '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
-        nav.appendChild(btn);
-      }
       var overlay = document.getElementById('search-overlay');
       var openers = document.querySelectorAll('.search-toggle');
       var closeBtn = overlay ? overlay.querySelector('.search-close') : null;
       var input = overlay ? overlay.querySelector('.search-input') : null;
       if (!overlay || !closeBtn || !input) return;
-      function open() { overlay.hidden = false; overlay.setAttribute('aria-hidden','false'); setTimeout(function(){ input.focus(); }, 0); }
-      function close() { overlay.setAttribute('aria-hidden','true'); setTimeout(function(){ overlay.hidden = true; }, 200); }
+      function open() {
+        overlay.hidden = false; overlay.setAttribute('aria-hidden','false');
+        setTimeout(function(){ input.focus(); }, 0);
+      }
+      function close() {
+        overlay.setAttribute('aria-hidden','true'); setTimeout(function(){ overlay.hidden = true; }, 200);
+      }
       openers.forEach(function(b){ b.addEventListener('click', open); });
       closeBtn.addEventListener('click', close);
       overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
