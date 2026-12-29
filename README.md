@@ -43,20 +43,22 @@
 
 This repo contains:
 - `theme/foothills.html` — the complete single‑file Tumblr theme for Tumblr’s Custom HTML editor.
-- `assets/foothills.css` — optional external stylesheet you can host and reference in Theme Options.
-- `docs/` — documentation and change history (`GUIDE.md`, `CHANGELOG.md`).
- - Optional demo hosting via Netlify.
+- `assets/foothills.css` — the theme’s stylesheet (required for full styling), hosted externally and referenced in Theme Options.
+- `preview/` — static demo page mirroring the theme, served via Netlify.
+- `docs/` — documentation (`GUIDE.md` plus reference copies of Tumblr’s theme docs and guidelines).
+- Optional demo hosting via Netlify.
 
 ## Features
 
-- Mobile drawer with centered title, separators, palette toggle, and italic blurb
 - Theme palette system (Prairie, River, Night, Burnt) with one‑click cycling and persistence
-- SEO in head: canonical, Open Graph, Twitter Cards, theme‑color, optional JSON‑LD
+- SEO in head: canonical, Open Graph, Twitter Cards, theme‑color, optional JSON‑LD structured data
 - Pinned post styling with accent top bar and `pinned-badge`
-- First‑class reblog trail support for NPF and legacy posts
+- First‑class reblog trail support for every post type — NPF and legacy (photo, panorama, photoset, quote, link, chat, audio, video)
+- Native + embedded audio (Spotify/Soundcloud) player support; keep‑reading links for truncated posts
 - Poetry formatting for originals and via tag detection (#poetry/#poem)
-- Sidebar widgets: About (with “Currently Reading”), Social grid, Substack, Blogroll, Donate
-- Accessibility basics: skip link, landmarks, keyboard‑friendly overlays
+- Sidebar widgets: About (with “Currently Reading”), Social grid, Substack, Blogroll, Featured Tags, Community CTA, Donate
+- Localized UI strings via Tumblr `{lang:...}` keys wherever valid keys exist
+- Accessibility basics: skip link, landmarks, keyboard‑friendly overlays, ISO datetimes
 
 ## Quick Start
 
@@ -65,9 +67,9 @@ This repo contains:
 3) Save and exit HTML editor.
 4) In Customize → Theme Options, set:
    - Colors, fonts, palette
-   - Nav links, Social URLs (full URLs), Write Club description, Calendly link
+   - Nav links, Social URLs (full URLs), Calendly link
    - Toggles (poetry formatting, hero CTA, Use Chota CSS, Donate)
-   - Optional: set `External Stylesheet URL` to your hosted `assets/foothills.css`
+   - `External Stylesheet URL` to your hosted `assets/foothills.css` — required for full styling; only a bare readability fallback is inlined
 
 ## External Stylesheet Options
 
@@ -92,17 +94,24 @@ Note: Tumblr Theme Submission Guidelines require hosting assets on Tumblr's stat
   - `Show Calendly CTA`
   - `Show Current Reading`
   - `Enable Poetry Special Formatting`
-  - `Use Chota CSS` (loads `https://unpkg.com/chota@latest`)
+  - `Use Chota CSS` (loads pinned `https://unpkg.com/chota@0.9.2`)
+  - `Show Donate`
+  - `Enable Structured Data` (adds a simple JSON-LD Blog schema)
 - Text fields:
   - `Calendly Link`
   - `Substack Embed Code` (paste iframe/embed)
   - `Email Address`
-  - `Write Club Description`
   - `Current Reading`
-  - Social URLs (full): `Instagram URL`, `Bluesky URL`, `Goodreads URL`, `Twitter URL`, `AO3 URL`
+  - Social URLs (full): `Instagram URL`, `Bluesky URL`, `Goodreads URL`, `Twitter URL`, `AO3 URL`, `Mastodon URL`
   - `Instagram Handle` (fallback if Instagram URL not set)
   - `External Stylesheet URL`
   - Blogroll entries (x5)
+- Everything user-facing is customizable — labels (`Reblog Label`, `Like Label`,
+  `Palette Toggle Label`, `Read More Label`, `Asked Label`, section titles),
+  icons (`Nav Link 1–5 Icon`, `Ask Icon`, `Submit Icon`, `Random Icon`, `Archive Icon`,
+  plus the social icons), and the `Poetry Tags` list driving poetry formatting.
+  The footer attribution line can be hidden with `Show Theme Credit`.
+  See `docs/GUIDE.md` for the full reference.
 
 ### SEO Options
 - `SEO Title Override`
@@ -110,7 +119,7 @@ Note: Tumblr Theme Submission Guidelines require hosting assets on Tumblr's stat
 - `OG Image URL` (preferably 1200×630)
 - `Twitter Username` (without @)
 - `Canonical URL`
-- `Enable SEO JSON-LD` (adds a simple Blog schema)
+- `Enable Structured Data` (adds a simple JSON-LD Blog schema)
 
 ## Structure
 
@@ -132,10 +141,10 @@ Pinned posts receive a subtle highlight so an intro post stands out:
 - Adds `pinned-post` class with an accent top bar
 - Renders a small `pinned-badge` chip with a thumbtack and `{PinnedPostLabel}`
 
-## Mobile Drawer & Hover Improvements
+## Mobile Layout & Hover Improvements
 
-- Drawer shows blog title, separators, the primary nav, and a small italic blurb
-- Palette toggle appears inside the drawer and matches nav item styling
+- On small screens the header nav stacks in centered rows beneath the blog title — no hamburger drawer, all links stay visible
+- The sidebar follows the posts on mobile instead of being hidden
 - Hover background uses a unified `--hover` token across light/dark palettes
 
 ## Live Demo
@@ -154,6 +163,7 @@ Netlify builds serve the `/preview/` page and load `../assets/foothills.css` dir
 ## Development Notes
 
 - CSS variables are set inline in the HTML `<style>` block, exposing theme option values to the external CSS: `--bg`, `--text`, `--accent`, `--link`, `--font-poetry`, `--font-headers`, `--font-body`, `--font-ui`.
+- `assets/foothills.css` is the single source of truth for layout, palettes, and components — do not duplicate those rules into the inline `<style>` block, which follows the external stylesheet in source order and would silently override it.
 - If you prefer a micro framework, toggle `Use Chota CSS` in options.
 - For Theme Garden submission, ensure all assets (CSS, images) are uploaded via Tumblr Theme Assets and URLs updated in options. Replace Font Awesome CDN with Tumblr‑hosted SVGs.
 
