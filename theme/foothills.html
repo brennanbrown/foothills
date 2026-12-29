@@ -24,9 +24,10 @@
   Foothills Theme – Quick Start (see GUIDE.md for full docs)
   1) Paste this entire file into Tumblr → Customize → Edit HTML → Save.
   2) Set Theme Options (colors, fonts, nav links, social URLs, toggles).
-  3) Optional: Set “External Stylesheet URL” to your hosted assets/foothills.css.
+  3) Set “External Stylesheet URL” to your hosted assets/foothills.css
+     (required for full styling — only a bare fallback is inlined here).
   4) Choose a Color Palette; use the palette icon in the header to cycle.
-  5) Mobile drawer shows a compact iconified nav; sidebar content stays on page.
+  5) On mobile, the header nav stacks and the sidebar follows the posts.
   Full instructions: docs/GUIDE.md
 -->
 
@@ -46,7 +47,7 @@
   {/block:Description}
 
   <!-- SEO Options (user-configurable) -->
-  <meta name="if:Enable SEO JSON-LD" content="1">
+  <meta name="if:Enable Structured Data" content="1">
   <meta name="text:SEO Title Override" content="">
   <meta name="text:SEO Description Override" content="">
   <meta name="text:OG Image URL" content="">
@@ -76,15 +77,14 @@
   <meta name="text:Calendly Link" content="">
   <meta name="text:Substack Embed Code" content="">
   <meta name="text:Email Address" content="mail@brennanbrown.ca">
-  <meta name="text:Write Club Description" content="">
   <meta name="text:Current Reading" content="">
   <meta name="text:Instagram Handle" content="">
-  <meta name="text:Twitter Handle" content="">
   <meta name="text:Instagram URL" content="">
   <meta name="text:Bluesky URL" content="">
   <meta name="text:Goodreads URL" content="">
   <meta name="text:Twitter URL" content="">
   <meta name="text:AO3 URL" content="">
+  <meta name="text:Mastodon URL" content="https://social.lol/@brennan">
   <meta name="text:External Stylesheet URL" content="">
   <meta name="text:Footer SEO Blurb" content="Foothills is a warm, accessible Tumblr theme for poets and community builders—handmade typography, generous spacing, and reblog trails that highlight conversation.">
   
@@ -101,37 +101,38 @@
   <meta name="text:Social RSS Label" content="RSS">
   <meta name="text:Social Twitter Label" content="Twitter">
   <meta name="text:Social AO3 Label" content="AO3">
+  <meta name="text:Social Mastodon Label" content="Mastodon">
   
   <!-- Header & Navigation Text -->
   <meta name="text:Skip to Content Label" content="Skip to content">
-  <meta name="text:Mobile Menu Title" content="Menu">
-  <meta name="text:Close Menu Label" content="Close">
-  <meta name="text:Close Menu Symbol" content="✕">
-  <meta name="text:Home Link Label" content="Home">
-  
+
   <!-- Pagination -->
   <meta name="text:Older Posts Label" content="Older posts">
   <meta name="text:Newer Posts Label" content="Newer posts">
   <meta name="text:Older Posts Symbol" content="→">
   <meta name="text:Newer Posts Symbol" content="←">
-  
+
   <!-- Post Metadata -->
   <meta name="text:Currently Reading Label" content="Currently Reading:">
   <meta name="text:Read More Label" content="Read more">
-  <meta name="text:Minutes Read Label" content="min read">
-  
-  <!-- Date Format -->
-  <meta name="text:DateFormat" content="%B %d, %Y">
-  <meta name="text:TimeFormat" content="%I:%M %p">
-  
+  <meta name="text:Asked Label" content="asked:">
+  <meta name="text:Featured Tags Section Title" content="Tags">
+  <meta name="text:Poetry Tags" content="poetry,poem">
+
+  <!-- Action & UI Labels (no localized Tumblr string exists for these) -->
+  <meta name="text:Reblog Label" content="Reblog">
+  <meta name="text:Like Label" content="Like">
+  <meta name="text:Palette Toggle Label" content="Change palette">
+
   <!-- Social Media Icons (Font Awesome classes) -->
   <meta name="text:Email Icon" content="fa-regular fa-envelope">
   <meta name="text:Instagram Icon" content="fa-brands fa-instagram">
-  <meta name="text:Bluesky Icon" content="fa-solid fa-cloud">
+  <meta name="text:Bluesky Icon" content="fa-brands fa-bluesky">
   <meta name="text:Goodreads Icon" content="fa-solid fa-book-open">
   <meta name="text:RSS Icon" content="fa-solid fa-square-rss">
   <meta name="text:Twitter Icon" content="fa-brands fa-x-twitter">
   <meta name="text:AO3 Icon" content="fa-solid fa-feather-pointed">
+  <meta name="text:Mastodon Icon" content="fa-brands fa-mastodon">
 
   <!-- Optional favicon URL fields (for custom domains or external hosting) -->
   <meta name="text:Apple Touch Icon URL" content="">
@@ -154,10 +155,18 @@
   <!-- Open Graph (Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{Title}">
-  <meta property="og:title" content="{Title}{block:PostTitle} — {PostTitle}{/block:PostTitle}">
-  {block:IfSEOTitleOverride}<meta property="og:title" content="{text:SEO Title Override}">{/block:IfSEOTitleOverride}
-  <meta property="og:description" content="{MetaDescription}">
-  {block:IfSEODescriptionOverride}<meta property="og:description" content="{text:SEO Description Override}">{/block:IfSEODescriptionOverride}
+  {block:IfSEOTitleOverride}
+    <meta property="og:title" content="{text:SEO Title Override}">
+  {/block:IfSEOTitleOverride}
+  {block:IfNotSEOTitleOverride}
+    <meta property="og:title" content="{Title}{block:PostTitle} — {PostTitle}{/block:PostTitle}">
+  {/block:IfNotSEOTitleOverride}
+  {block:IfSEODescriptionOverride}
+    <meta property="og:description" content="{text:SEO Description Override}">
+  {/block:IfSEODescriptionOverride}
+  {block:IfNotSEODescriptionOverride}
+    <meta property="og:description" content="{MetaDescription}">
+  {/block:IfNotSEODescriptionOverride}
   <meta property="og:url" content="{block:PermalinkPage}{Permalink}{/block:PermalinkPage}{block:IndexPage}{BlogURL}{/block:IndexPage}">
   <!-- Image: user override, else avatar portrait -->
   {block:IfOGImageURL}
@@ -172,29 +181,37 @@
   {block:IfNotOGImageURL}<meta name="twitter:card" content="summary">{/block:IfNotOGImageURL}
   {block:IfTwitterUsername}<meta name="twitter:site" content="@{text:Twitter Username}">{/block:IfTwitterUsername}
   {block:IfTwitterUsername}<meta name="twitter:creator" content="@{text:Twitter Username}">{/block:IfTwitterUsername}
-  <meta name="twitter:title" content="{Title}{block:PostTitle} — {PostTitle}{/block:PostTitle}">
-  {block:IfSEOTitleOverride}<meta name="twitter:title" content="{text:SEO Title Override}">{/block:IfSEOTitleOverride}
-  <meta name="twitter:description" content="{MetaDescription}">
-  {block:IfSEODescriptionOverride}<meta name="twitter:description" content="{text:SEO Description Override}">{/block:IfSEODescriptionOverride}
+  {block:IfSEOTitleOverride}
+    <meta name="twitter:title" content="{text:SEO Title Override}">
+  {/block:IfSEOTitleOverride}
+  {block:IfNotSEOTitleOverride}
+    <meta name="twitter:title" content="{Title}{block:PostTitle} — {PostTitle}{/block:PostTitle}">
+  {/block:IfNotSEOTitleOverride}
+  {block:IfSEODescriptionOverride}
+    <meta name="twitter:description" content="{text:SEO Description Override}">
+  {/block:IfSEODescriptionOverride}
+  {block:IfNotSEODescriptionOverride}
+    <meta name="twitter:description" content="{MetaDescription}">
+  {/block:IfNotSEODescriptionOverride}
   {block:IfOGImageURL}<meta name="twitter:image" content="{text:OG Image URL}">{/block:IfOGImageURL}
 
   <!-- Optional JSON-LD (Schema.org) -->
-  {block:IfEnableSEOJSONLD}
+  {block:IfEnableStructuredData}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "{Title}",
+    "name": {JSPlaintextTitle},
     "url": "{BlogURL}",
-    "description": "{MetaDescription}",
+    "description": {JSPlaintextMetaDescription},
     "publisher": {
       "@type": "Organization",
-      "name": "{Title}",
+      "name": {JSPlaintextTitle},
       "logo": { "@type": "ImageObject", "url": "{PortraitURL-128}" }
     }
   }
   </script>
-  {/block:IfEnableSEOJSONLD}
+  {/block:IfEnableStructuredData}
 
   <!-- Generic CTA (replaces Write Club) -->
   <meta name="text:CTA Section Title" content="Community">
@@ -210,10 +227,12 @@
 
   <!-- Donate / Support -->
   <meta name="if:Show Donate" content="1">
-  <meta name="text:Donate Service" content="Ko-fi">
   <meta name="text:Donate URL" content="https://ko-fi.com/brennanbrown">
   <meta name="text:Donate Button Label" content="Buy me a decaf ☕">
   <meta name="text:Donate Blurb" content="If you enjoy this work, consider supporting—every small kindness helps the community grow.">
+
+  <!-- Footer theme credit -->
+  <meta name="if:Show Theme Credit" content="1">
 
   <!-- Color Palette select (one-click palettes) -->
   <meta name="select:Color Palette" content="Prairie" title="Prairie (light)">
@@ -241,29 +260,43 @@
   <!-- Header navigation (configurable links) -->
   <meta name="text:Nav Link 1 Label" content="About">
   <meta name="text:Nav Link 1 URL" content="/about">
+  <meta name="text:Nav Link 1 Icon" content="fa-solid fa-user">
   <meta name="text:Nav Link 2 Label" content="Books">
   <meta name="text:Nav Link 2 URL" content="/books">
+  <meta name="text:Nav Link 2 Icon" content="fa-solid fa-book">
   <meta name="text:Nav Link 3 Label" content="Contact">
   <meta name="text:Nav Link 3 URL" content="/contact">
+  <meta name="text:Nav Link 3 Icon" content="fa-solid fa-envelope">
   <meta name="text:Nav Link 4 Label" content="">
   <meta name="text:Nav Link 4 URL" content="">
+  <meta name="text:Nav Link 4 Icon" content="fa-solid fa-link">
   <meta name="text:Nav Link 5 Label" content="">
   <meta name="text:Nav Link 5 URL" content="">
+  <meta name="text:Nav Link 5 Icon" content="fa-solid fa-star">
 
-  <!-- Optional framework: Chota CSS -->
+  <!-- System navigation icons (Font Awesome classes) -->
+  <meta name="text:Ask Icon" content="fa-regular fa-circle-question">
+  <meta name="text:Submit Icon" content="fa-regular fa-paper-plane">
+  <meta name="text:Random Icon" content="fa-solid fa-shuffle">
+  <meta name="text:Archive Icon" content="fa-solid fa-box-archive">
+
+  <!-- Optional framework: Chota CSS (pinned) -->
   {block:IfUseChotaCSS}
-    <link rel="stylesheet" href="https://unpkg.com/chota@latest">
+    <link rel="stylesheet" href="https://unpkg.com/chota@0.9.2/dist/chota.min.css">
   {/block:IfUseChotaCSS}
 
   <!-- Icons: Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- External stylesheet hook (recommended). Use a GitHub raw URL or Tumblr static asset URL) -->
+  <!-- External stylesheet hook (required for full styling). Use a GitHub raw URL or Tumblr static asset URL -->
   {block:IfExternalStylesheetURL}
     <link id="foothills-css" rel="stylesheet" href="{text:External Stylesheet URL}">
   {/block:IfExternalStylesheetURL}
 
-  <!-- CSS variable bridge: lets external CSS reference Tumblr theme options via var(--token) -->
+  <!-- CSS variable bridge: lets the external stylesheet reference Tumblr theme options via var(--token).
+       NOTE: palette and layout rules live ONLY in assets/foothills.css (single source of truth).
+       Do not re-add copies here — because this block follows the external stylesheet in source order,
+       duplicates here silently override it and drift out of sync. -->
   <style>
     :root {
       --bg: {color:Background};
@@ -276,73 +309,20 @@
       --font-ui: {font:UI Font};
     }
 
-    /* Minimal safety net if external CSS fails to load */
+    /* Minimal safety net if the external stylesheet fails to load: readable text, nothing more. */
     html { background: var(--bg); color: var(--text); }
     body { margin: 0; font-family: var(--font-body, ui-serif, Georgia, serif); line-height: 1.6; }
     a { color: var(--link); }
     a:hover { color: var(--accent); }
-
-    /* Fallback palette variables (inlined) */
-    body[data-palette="Prairie"] {
-      --bg: #FFFEF7; --text: #2F2F2F; --accent: #D2691E; --link: #B8860B;
-    }
-    body[data-palette="River"] {
-      --bg: #F8FAFD; --text: #232A31; --accent: #2A9D8F; --link: #1E6F77;
-    }
-    body[data-palette="Night"] {
-      --bg: #0b0e11; --text: #EDEDED; --accent: #E3985B; --link: #8ECAE6;
-    }
-    body[data-palette="Burnt"] {
-      --bg: #120c08; --text: #F6F1EB; --accent: #D2691E; --link: #E0AA72;
-    }
-  
-    .site-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(0,0,0,.08); background: var(--bg); }
-    .header-content { display: flex; gap: 1rem; align-items: center; justify-content: flex-start; padding: .75rem 1rem; flex-wrap: nowrap; }
-    .site-title { margin: 0; flex: 0 0 auto; }
-    .main-nav { display: flex; gap: .75rem; flex-wrap: wrap; margin-left: 1.25rem; flex: 1 1 auto; align-items: center; }
-    .main-nav a i { font-size: 1rem; }
-    .featured-tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem 0 0.75rem; }
-    .tag-chip { display: inline-block; padding: .25rem .5rem; border-radius: 999px; border: 1px solid rgba(0,0,0,.08); background: #fff; text-decoration: none; color: inherit; }
-    .content-wrapper { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; }
-    @media (max-width: 767px) {
-      .content-wrapper { 
-        grid-template-columns: 1fr; 
-        padding-top: 1rem;
-      }
-      .sidebar { 
-        display: none; 
-      }
-      .site-header {
-        position: static;
-      }
-      .site-header .header-content {
-        flex-direction: column;
-        align-items: center;
-        gap: .65rem;
-        text-align: center;
-      }
-      .site-header .site-title {
-        width: 100%;
-      }
-      .main-nav {
-        margin-left: 0;
-        justify-content: center;
-        gap: .5rem;
-        font-size: .85rem;
-      }
-      .main-nav a {
-        padding: .25rem .4rem;
-      }
-      .main-nav a i {
-        margin-right: .3rem;
-        font-size: 1rem;
-      }
-    }
+    img, svg, video { max-width: 100%; height: auto; }
   </style>
 
-  {CustomCSS}
+  <!-- User custom CSS from the Customizer (must be inside a style element to apply) -->
+  <style type="text/css">
+    {CustomCSS}
+  </style>
 </head>
-<body class="foothills" data-palette="{select:Color Palette}">
+<body class="foothills" data-palette="{select:Color Palette}" data-poetry-tags="{text:Poetry Tags}">
   <a class="skip-link" href="#main">{text:Skip to Content Label}</a>
 
   <!-- Header -->
@@ -351,31 +331,19 @@
       <h1 class="site-title" style="font-family: var(--font-headers, var(--font-body));">
         <a href="/" rel="home">{Title}</a>
       </h1>
-      <nav class="main-nav" aria-label="Primary">
-        {block:IfNavLink1URL}<a href="{text:Nav Link 1 URL}"><i class="fa-solid fa-user"></i>{text:Nav Link 1 Label}</a>{/block:IfNavLink1URL}
-        {block:IfNavLink2URL}<a href="{text:Nav Link 2 URL}"><i class="fa-solid fa-book"></i>{text:Nav Link 2 Label}</a>{/block:IfNavLink2URL}
-        {block:IfNavLink3URL}<a href="{text:Nav Link 3 URL}"><i class="fa-solid fa-envelope"></i>{text:Nav Link 3 Label}</a>{/block:IfNavLink3URL}
-        {block:IfNavLink4URL}<a href="{text:Nav Link 4 URL}"><i class="fa-solid fa-link"></i>{text:Nav Link 4 Label}</a>{/block:IfNavLink4URL}
-        {block:IfNavLink5URL}<a href="{text:Nav Link 5 URL}"><i class="fa-solid fa-star"></i>{text:Nav Link 5 Label}</a>{/block:IfNavLink5URL}
-        {block:AskEnabled}<a href="/ask"><i class="fa-regular fa-circle-question"></i>{AskLabel}</a>{/block:AskEnabled}
-        {block:SubmissionsEnabled}<a href="/submit"><i class="fa-regular fa-paper-plane"></i>{SubmitLabel}</a>{/block:SubmissionsEnabled}
-        <a href="/random"><i class="fa-solid fa-shuffle"></i>{lang:Random}</a>
-        <a href="/archive"><i class="fa-solid fa-box-archive"></i>{lang:Archive}</a>
-        <button class="palette-toggle" type="button" aria-label="{lang:Change palette}" title="{lang:Change palette}" onclick="window.foothillsNextPalette && window.foothillsNextPalette()"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
+      <nav class="main-nav" aria-label="{lang:Navigate}">
+        {block:IfNavLink1URL}<a href="{text:Nav Link 1 URL}"><i class="{text:Nav Link 1 Icon}" aria-hidden="true"></i>{text:Nav Link 1 Label}</a>{/block:IfNavLink1URL}
+        {block:IfNavLink2URL}<a href="{text:Nav Link 2 URL}"><i class="{text:Nav Link 2 Icon}" aria-hidden="true"></i>{text:Nav Link 2 Label}</a>{/block:IfNavLink2URL}
+        {block:IfNavLink3URL}<a href="{text:Nav Link 3 URL}"><i class="{text:Nav Link 3 Icon}" aria-hidden="true"></i>{text:Nav Link 3 Label}</a>{/block:IfNavLink3URL}
+        {block:IfNavLink4URL}<a href="{text:Nav Link 4 URL}"><i class="{text:Nav Link 4 Icon}" aria-hidden="true"></i>{text:Nav Link 4 Label}</a>{/block:IfNavLink4URL}
+        {block:IfNavLink5URL}<a href="{text:Nav Link 5 URL}"><i class="{text:Nav Link 5 Icon}" aria-hidden="true"></i>{text:Nav Link 5 Label}</a>{/block:IfNavLink5URL}
+        {block:AskEnabled}<a href="/ask"><i class="{text:Ask Icon}" aria-hidden="true"></i>{AskLabel}</a>{/block:AskEnabled}
+        {block:SubmissionsEnabled}<a href="/submit"><i class="{text:Submit Icon}" aria-hidden="true"></i>{SubmitLabel}</a>{/block:SubmissionsEnabled}
+        <a href="/random"><i class="{text:Random Icon}" aria-hidden="true"></i>{lang:Random}</a>
+        <a href="/archive"><i class="{text:Archive Icon}" aria-hidden="true"></i>{lang:Archive}</a>
+        <button class="palette-toggle" type="button" aria-label="{text:Palette Toggle Label}" title="{text:Palette Toggle Label}" onclick="window.foothillsNextPalette && window.foothillsNextPalette()"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
         <button class="search-toggle" type="button" aria-label="{lang:Search}" title="{lang:Search}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
       </nav>
-
-  <!-- Search results meta (moved to bottom) -->
-  {block:SearchPage}
-    <section class="search-panel" aria-label="Search">
-      <div class="container">
-        <p class="search-meta">{SearchResultCount} {lang:Search results}</p>
-        {block:NoSearchResults}
-          <p class="no-results">{lang:No results found}</p>
-        {/block:NoSearchResults}
-      </div>
-    </section>
-  {/block:SearchPage}
     </div>
 
   <!-- Search Overlay -->
@@ -395,10 +363,10 @@
 
   <!-- Hero (index only) -->
   {block:IndexPage}
-  <section class="hero-section" role="region" aria-label="Introduction">
+  <section class="hero-section" role="region" aria-labelledby="hero-heading">
     <div class="container hero-content">
       <div class="hero-inner">
-        <h2 class="hero-greeting" style="font-family: var(--font-headers, var(--font-body));">{text:Hero Heading}</h2>
+        <h2 class="hero-greeting" id="hero-heading" style="font-family: var(--font-headers, var(--font-body));">{text:Hero Heading}</h2>
         <p class="hero-intro">{text:Hero Body}</p>
         {block:IfShowCalendlyCTA}
           <div class="cta-container">
@@ -414,14 +382,14 @@
   <!-- Main layout -->
   <div class="container content-wrapper">
     <main id="main" class="posts-container" tabindex="-1">
-      {block:Posts}
-        <article class="post {PostType} {TagsAsClasses}{block:PinnedPost} pinned-post{/block:PinnedPost}" data-post-id="{PostID}">
-          {block:PinnedPost}
-            <div class="pinned-badge" aria-label="Pinned">
+      {block:Posts inlineMediaWidth="640" inlineNestedMediaWidth="250"}
+        <article class="post {PostType} {TagsAsClasses}{block:PinnedPostLabel} pinned-post{/block:PinnedPostLabel}" data-post-id="{PostID}">
+          {block:PinnedPostLabel}
+            <div class="pinned-badge">
               <i class="fa-solid fa-map-pin" aria-hidden="true"></i>
               <span>{PinnedPostLabel}</span>
             </div>
-          {/block:PinnedPost}
+          {/block:PinnedPostLabel}
           <!-- Text & NPF posts -->
           {block:Text}
             <div class="post-content text-post">
@@ -454,6 +422,10 @@
                   {/block:Reblogs}
                 </div>
               {/block:RebloggedFrom}
+
+              {block:More}
+                <p class="keep-reading"><a href="{Permalink}">{text:Read More Label}</a></p>
+              {/block:More}
             </div>
           {/block:Text}
 
@@ -463,7 +435,7 @@
               <div class="question-container">
                 <div class="asker-info">
                   <img src="{AskerPortraitURL-48}" alt="" class="asker-avatar" width="48" height="48">
-                  <p class="asker-name">{Asker} asked:</p>
+                  <p class="asker-name">{Asker} {text:Asked Label}</p>
                 </div>
                 <div class="question">{Question}</div>
               </div>
@@ -509,17 +481,74 @@
               {LinkOpenTag}
                 <img src="{PhotoURL-500}" alt="{PhotoAlt}" width="{PhotoWidth-500}" height="{PhotoHeight-500}">
               {LinkCloseTag}
-              {block:NotReblog}{Caption}{/block:NotReblog}
+              {block:NotReblog}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
               {block:RebloggedFrom}
-                <div class="reblog-trail">{block:Reblogs}<div class="reblog-content">{Body}</div>{/block:Reblogs}</div>
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
               {/block:RebloggedFrom}
             </div>
           {/block:Photo}
 
+          {block:Panorama}
+            <div class="post-content panorama-post">
+              {LinkOpenTag}
+                <img src="{PhotoURL-Panorama}" alt="{PhotoAlt}">
+              {LinkCloseTag}
+              {block:NotReblog}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
+            </div>
+          {/block:Panorama}
+
           {block:Photoset}
             <div class="post-content photoset-post">
               {Photoset}
-              {block:NotReblog}{Caption}{/block:NotReblog}
+              {block:NotReblog}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Photoset}
 
@@ -527,13 +556,47 @@
             <div class="post-content quote-post">
               <blockquote class="quote">“{Quote}”</blockquote>
               {block:Source}<div class="source">{Source}</div>{/block:Source}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Quote}
 
           {block:Link}
             <div class="post-content link-post">
               <a class="link" href="{URL}" {Target}>{Name}</a>
-              {block:Description}<div class="description">{Description}</div>{/block:Description}
+              {block:NotReblog}{block:Description}<div class="description">{Description}</div>{/block:Description}{/block:NotReblog}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Link}
 
@@ -545,22 +608,76 @@
                   <li class="{Alt} user_{UserNumber}">{block:Label}<span class="label">{Label}</span> {/block:Label}{Line}</li>
                 {/block:Lines}
               </ul>
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Chat}
 
           {block:Audio}
             <div class="post-content audio-post">
+              {block:AudioEmbed}
+                <div class="audio-embed">{AudioEmbed-500}</div>
+              {/block:AudioEmbed}
               {block:AudioPlayer}
                 <div class="audio-player">{AudioPlayer}</div>
               {/block:AudioPlayer}
-              {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+              {block:NotReblog}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Audio}
 
           {block:Video}
             <div class="post-content video-post">
               {Video-500}
-              {block:Caption}<div class="caption">{Caption}</div>{/block:Caption}
+              {block:NotReblog}{block:Caption}<div class="caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
+              {block:RebloggedFrom}
+                <div class="reblog-trail">
+                  {block:Reblogs}
+                    <div class="reblog-item">
+                      <div class="reblog-header">
+                        {block:IsActive}
+                          <a href="{Permalink}" class="reblog-username">{Username}</a>
+                        {/block:IsActive}
+                        {block:IsDeactivated}
+                          <span class="reblog-username deactivated">{Username}</span>
+                        {/block:IsDeactivated}
+                      </div>
+                      <div class="reblog-content">{Body}</div>
+                    </div>
+                  {/block:Reblogs}
+                </div>
+              {/block:RebloggedFrom}
             </div>
           {/block:Video}
 
@@ -568,30 +685,21 @@
           <footer class="post-footer">
             <div class="post-meta">
               {block:Date}
-                <time datetime="{Timestamp}" class="post-date">
+                <time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}T{24HourWithZero}:{Minutes}:{Seconds}" class="post-date">
                   <a href="{Permalink}">{DayOfWeek}, {Month} {DayOfMonth}{DayOfMonthSuffix}, {Year} at {12Hour}:{Minutes}{CapitalAmPm}</a>
                 </time>
               {/block:Date}
               {block:HasTags}
-                <div class="post-tags" aria-label="{text:Tags Label}">
+                <div class="post-tags" aria-label="{lang:Tags}">
                   {block:Tags}<a href="{TagURL}" class="tag">#{Tag}</a>{/block:Tags}
                 </div>
               {/block:HasTags}
               {block:NoteCount}<span class="note-count">{NoteCountWithLabel}</span>{/block:NoteCount}
-              {block:PinnedPostLabel}<span class="pinned">{PinnedPostLabel}</span>{/block:PinnedPostLabel}
-              {block:IfShowReadTime}{block:PostReadTime}<span class="post-readtime">{PostReadTime} {text:Minutes Read Label}</span>{/block:PostReadTime}{/block:IfShowReadTime}
             </div>
             <div class="post-actions">
-              {block:ReblogURL}
-                <a class="btn-action" href="{ReblogURL}" aria-label="{text:Reblog Label}"><i class="fa-solid fa-retweet"></i></a>
-              {/block:ReblogURL}
-              {block:IfNotReblogURL}
-                <span class="reblog-fallback" aria-label="{text:Reblog Label}">
-                  {ReblogButton color="grey" size="28"}
-                </span>
-              {/block:IfNotReblogURL}
+              <a class="btn-action" href="{ReblogURL}" aria-label="{text:Reblog Label}"><i class="fa-solid fa-retweet" aria-hidden="true"></i></a>
               <span class="like-wrapper" aria-label="{text:Like Label}">
-                <i class="fa-regular fa-heart"></i>
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
                 {LikeButton color="grey" size="28"}
               </span>
             </div>
@@ -599,22 +707,26 @@
 
           {block:PermalinkPage}
             {block:PostNotes}
-              <section class="post-notes" aria-label="{text:Notes Label}">
+              <section class="post-notes" aria-label="{lang:Notes}">
                 {PostNotes}
               </section>
             {/block:PostNotes}
 
             {block:RelatedPosts}
-              <section class="related-posts" aria-label="{text:Related Posts Label}">
-                <h3 class="related-title">{text:Related Posts Title}</h3>
+              <section class="related-posts" aria-label="{lang:Related Posts}">
+                <h3 class="related-title">{lang:Related Posts}</h3>
                 <div class="related-grid">
                   {block:Posts}
                     <article class="related-card">
                       <a href="{Permalink}">
-                        {block:Title}{Title}{/block:Title}
-                        {block:PlaintextCaption}<small class="related-snippet">{PlaintextCaption}</small>{/block:PlaintextCaption}
+                        {block:Title}<span class="related-name">{Title}</span>{/block:Title}
+                        {block:Text}<small class="related-snippet">{PlaintextBody}</small>{/block:Text}
                         {block:Quote}<small class="related-snippet">“{PlaintextQuote}”</small>{/block:Quote}
-                        {block:Photo}<small class="related-snippet">{text:Photo Label}</small>{/block:Photo}
+                        {block:Photo}<small class="related-snippet">{lang:Photo}</small>{/block:Photo}
+                        {block:Photoset}<small class="related-snippet">{lang:Photoset}</small>{/block:Photoset}
+                        {block:Link}<small class="related-snippet">{lang:Link}</small>{/block:Link}
+                        {block:Audio}<small class="related-snippet">{lang:Audio}</small>{/block:Audio}
+                        {block:Video}<small class="related-snippet">{lang:Video}</small>{/block:Video}
                       </a>
                     </article>
                   {/block:Posts}
@@ -626,7 +738,7 @@
       {/block:Posts}
 
       <!-- Pagination -->
-      <nav class="pagination" role="navigation" aria-label="{text:Pagination Label}">
+      <nav class="pagination" role="navigation" aria-label="{lang:Pages}">
         {block:Pagination}
           {block:PreviousPage}
             <a href="{PreviousPage}" class="prev-page" rel="prev">{text:Newer Posts Symbol} {text:Newer Posts Label}</a>
@@ -642,7 +754,7 @@
           {/block:JumpPagination}
 
           {block:NextPage}
-            <a href="{NextPage}" class="next-page" rel="next">Older posts →</a>
+            <a href="{NextPage}" class="next-page" rel="next">{text:Older Posts Label} {text:Older Posts Symbol}</a>
           {/block:NextPage}
         {/block:Pagination}
       </nav>
@@ -669,7 +781,7 @@
       <!-- Social Links -->
       <section class="social-widget card">
         <h3>{text:Connect Section Title}</h3>
-        <nav class="social-links" aria-label="Social links">
+        <nav class="social-links" aria-label="{text:Connect Section Title}">
           <a href="mailto:{text:Email Address}"><i class="{text:Email Icon}"></i>{text:Social Email Label}</a>
           {block:IfInstagramURL}<a href="{text:Instagram URL}"><i class="{text:Instagram Icon}"></i>{text:Social Instagram Label}</a>{/block:IfInstagramURL}
           {block:IfNotInstagramURL}{block:IfInstagramHandle}<a href="https://instagram.com/{text:Instagram Handle}"><i class="{text:Instagram Icon}"></i>{text:Social Instagram Label}</a>{/block:IfInstagramHandle}{/block:IfNotInstagramURL}
@@ -678,6 +790,7 @@
           <a href="{RSS}"><i class="{text:RSS Icon}"></i>{text:Social RSS Label}</a>
           {block:IfTwitterURL}<a href="{text:Twitter URL}"><i class="{text:Twitter Icon}"></i>{text:Social Twitter Label}</a>{/block:IfTwitterURL}
           {block:IfAO3URL}<a href="{text:AO3 URL}"><i class="{text:AO3 Icon}"></i>{text:Social AO3 Label}</a>{/block:IfAO3URL}
+          {block:IfMastodonURL}<a href="{text:Mastodon URL}" rel="me"><i class="{text:Mastodon Icon}"></i>{text:Social Mastodon Label}</a>{/block:IfMastodonURL}
         </nav>
       </section>
 
@@ -726,6 +839,18 @@
         </ul>
       </section>
 
+      <!-- Featured Tags -->
+      {block:HasFeaturedTags}
+        <section class="featured-tags-widget card">
+          <h3>{text:Featured Tags Section Title}</h3>
+          <div class="featured-tags">
+            {block:FeaturedTags}
+              <a class="tag-chip" href="{TagURL}">#{Tag}</a>
+            {/block:FeaturedTags}
+          </div>
+        </section>
+      {/block:HasFeaturedTags}
+
       <!-- Generic CTA -->
       <section class="cta-widget card">
         <h3>{text:CTA Section Title}</h3>
@@ -744,22 +869,34 @@
     </aside>
   </div>
 
-  
+
+  <!-- Search results meta (bottom of page; search input is overlay-only) -->
+  {block:SearchPage}
+    <section class="search-panel" aria-label="{lang:Search}">
+      <div class="container">
+        <p class="search-meta">{lang:SearchResultCount results}</p>
+        {block:NoSearchResults}
+          <p class="no-results">{lang:No results found}</p>
+        {/block:NoSearchResults}
+      </div>
+    </section>
+  {/block:SearchPage}
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <nav class="footer-nav" aria-label="Footer navigation">
-        {block:IfNavLink1URL}<a href="{text:Nav Link 1 URL}"><i class="fa-solid fa-user"></i>{text:Nav Link 1 Label}</a>{/block:IfNavLink1URL}
-        {block:IfNavLink2URL}<a href="{text:Nav Link 2 URL}"><i class="fa-solid fa-book"></i>{text:Nav Link 2 Label}</a>{/block:IfNavLink2URL}
-        {block:IfNavLink3URL}<a href="{text:Nav Link 3 URL}"><i class="fa-solid fa-envelope"></i>{text:Nav Link 3 Label}</a>{/block:IfNavLink3URL}
-        {block:IfNavLink4URL}<a href="{text:Nav Link 4 URL}"><i class="fa-solid fa-link"></i>{text:Nav Link 4 Label}</a>{/block:IfNavLink4URL}
-        {block:IfNavLink5URL}<a href="{text:Nav Link 5 URL}"><i class="fa-solid fa-star"></i>{text:Nav Link 5 Label}</a>{/block:IfNavLink5URL}
-        <a href="/archive"><i class="fa-solid fa-box-archive"></i>Archive</a>
-        <a href="/random"><i class="fa-solid fa-shuffle"></i>Random</a>
+      <nav class="footer-nav" aria-label="{lang:Navigate}">
+        {block:IfNavLink1URL}<a href="{text:Nav Link 1 URL}"><i class="{text:Nav Link 1 Icon}" aria-hidden="true"></i>{text:Nav Link 1 Label}</a>{/block:IfNavLink1URL}
+        {block:IfNavLink2URL}<a href="{text:Nav Link 2 URL}"><i class="{text:Nav Link 2 Icon}" aria-hidden="true"></i>{text:Nav Link 2 Label}</a>{/block:IfNavLink2URL}
+        {block:IfNavLink3URL}<a href="{text:Nav Link 3 URL}"><i class="{text:Nav Link 3 Icon}" aria-hidden="true"></i>{text:Nav Link 3 Label}</a>{/block:IfNavLink3URL}
+        {block:IfNavLink4URL}<a href="{text:Nav Link 4 URL}"><i class="{text:Nav Link 4 Icon}" aria-hidden="true"></i>{text:Nav Link 4 Label}</a>{/block:IfNavLink4URL}
+        {block:IfNavLink5URL}<a href="{text:Nav Link 5 URL}"><i class="{text:Nav Link 5 Icon}" aria-hidden="true"></i>{text:Nav Link 5 Label}</a>{/block:IfNavLink5URL}
+        <a href="/archive"><i class="{text:Archive Icon}" aria-hidden="true"></i>{lang:Archive}</a>
+        <a href="/random"><i class="{text:Random Icon}" aria-hidden="true"></i>{lang:Random}</a>
       </nav>
       <div class="footer-copy">
-        <p>© {CopyrightYears} {Title}.<br>Built with <a href="https://github.com/brennanbrown/foothills" rel="noopener">Foothills <i class="fa-solid fa-mountain" aria-hidden="true"></i></a> — a Tumblr theme crafted for poets and community — by <a href="https://brennanbrown.ca" rel="noopener">Brennan Kenneth Brown</a>.</p>
+        <p>© {CopyrightYears} {Title}.
+        {block:IfShowThemeCredit}<br>Built with <a href="https://github.com/brennanbrown/foothills" rel="noopener">Foothills <i class="fa-solid fa-mountain" aria-hidden="true"></i></a> — a Tumblr theme crafted for poets and community — by <a href="https://brennanbrown.ca" rel="noopener">Brennan Kenneth Brown</a>.{/block:IfShowThemeCredit}</p>
       </div>
       <div class="footer-seo">
         <p>{text:Footer SEO Blurb}</p>
@@ -770,16 +907,22 @@
   <!-- Enhancements -->
   <script>
     {block:IfEnablePoetrySpecialFormatting}
-    // Tag-based poetry formatting for posts tagged #poetry or #poem (respects theme toggle)
+    // Tag-based poetry formatting; tag list comes from the "Poetry Tags" theme option
     document.addEventListener('DOMContentLoaded', function() {
       try {
+        var raw = document.body.getAttribute('data-poetry-tags') || '';
+        var poetryTags = raw.split(',').map(function(t) {
+          return t.trim().toLowerCase().replace(/^#/, '');
+        }).filter(Boolean);
+        if (!poetryTags.length) poetryTags = ['poetry', 'poem'];
         const posts = document.querySelectorAll('.post');
         posts.forEach(function(post) {
           const tags = post.querySelector('.post-tags');
           const body = post.querySelector('.post-body');
           if (!tags || !body) return;
           const tagText = tags.textContent.toLowerCase();
-          if (tagText.includes('#poetry') || tagText.includes('#poem')) {
+          const matched = poetryTags.some(function(t) { return tagText.includes('#' + t); });
+          if (matched) {
             body.classList.add('poetry-formatting');
           }
         });
